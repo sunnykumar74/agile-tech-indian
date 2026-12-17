@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal &amp; Coding Lab | Agile Tech Indian</title>
+  <meta name="description" content="Interactive B.Tech Remote Intern Portal for Agile Tech Indian: try auto-graded coding &amp; placement mock tests, track weekly milestones, and preview your official Offer Letter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a href="#portal-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <img class="site-logo__img" src="assets/images/tv-logo.jpg" alt="Agile Tech Indian and Techno Vision Logo" width="42" height="42">
+        <span class="site-logo__text">
+          <span class="site-logo__title">AGILE TECH INDIAN</span>
+          <span class="site-logo__sub">B.Tech Intern Portal &amp; Coding Lab</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul id="site-menu" class="site-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#programs">Internships</a></li>
+          <li><a href="index.html#verify">Verify Cert</a></li>
+          <li><a href="portal.html" aria-current="page">Student Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#contact" class="btn btn--secondary btn--sm">Support</a>
+        <a href="index.html#programs" class="btn btn--primary btn--sm">Enroll Now</a>
+        <button
+          id="drawer-open"
+          class="menu-button"
+          type="button"
+          aria-label="Open side menu"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-in Right-Side Navigation Drawer -->
+  <dialog class="Drawer" id="nav-drawer" aria-label="Side navigation menu">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Side menu">
+        <div class="Drawer-head">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <img src="assets/images/tv-logo.jpg" alt="" width="32" height="32" style="border-radius: 6px; border: 1px solid var(--border-subtle);">
+            <div>
+              <strong style="display: block; font-size: 0.9rem;">AGILE TECH INDIAN</strong>
+              <span style="font-size: 0.7rem; color: var(--brand-primary); font-weight: 600;">Portal Menu</span>
+            </div>
+          </div>
+          <button type="button" id="drawer-close" class="dialog-close" aria-label="Close side menu" autofocus>✕</button>
+        </div>
+
+        <ul class="Drawer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#programs">Internships</a></li>
+          <li><a href="index.html#verify">Verify Cert</a></li>
+          <li><a href="portal.html" aria-current="page">Student Portal</a></li>
+          <li><a href="#milestones">Sprint Tracker</a></li>
+          <li><a href="#offer-preview">Offer Letter Preview</a></li>
+        </ul>
+
+        <div class="Drawer-footer">
+          <a href="index.html#programs" class="btn btn--primary" data-drawer-dismiss>Enroll Now</a>
+          <a href="index.html#contact" class="btn btn--secondary" data-drawer-dismiss>Support</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="section" style="padding-block-start: 2.5rem;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">ClassroomTech-Style Interactive Learning</span>
+          <h1 id="portal-heading" class="section-title" tabindex="-1">B.Tech Remote Intern Portal &amp; Mock Test Lab</h1>
+          <p class="section-subtitle">
+            Experience our student workspace: take an auto-graded placement assessment, track your 6-week remote internship milestones, and preview your Offer Letter.
+          </p>
+        </div>
+
+        <div class="portal-grid">
+          <!-- Module 1: Auto-Graded Placement & Coding Quiz -->
+          <article class="panel-card" aria-labelledby="quiz-title">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-block-end: 0.75rem;">
+              <h2 id="quiz-title" style="font-size: 1.25rem;">Placement &amp; CS Mock Test</h2>
+              <span class="badge badge--indigo" id="quiz-progress-badge">Question 1 / 5</span>
+            </div>
+            <p class="field-hint">Auto-graded assessment covering DSA, Web APIs, SQL, Networking, and Python/ML.</p>
+
+            <div id="quiz-stage" style="margin-block-start: 1.25rem;"></div>
+          </article>
+
+          <!-- Module 2: Weekly Milestone Progress Tracker -->
+          <article class="panel-card" id="milestones" aria-labelledby="milestone-title">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <h2 id="milestone-title" style="font-size: 1.25rem;">6-Week Remote Sprint Tracker</h2>
+              <span class="badge badge--emerald" id="milestone-pct">0% Done</span>
+            </div>
+            <p class="field-hint">Saved automatically in your browser so you can track weekly internship readiness.</p>
+
+            <div class="progress-bar-wrap" aria-hidden="true">
+              <div class="progress-bar-fill" id="milestone-bar" style="inline-size: 0%;"></div>
+            </div>
+
+            <ul class="milestone-list" id="milestone-list"></ul>
+          </article>
+        </div>
+
+        <!-- Module 3: Offer Letter Preview Generator -->
+        <section class="panel-card" id="offer-preview" style="margin-block-start: 2rem;" aria-labelledby="offer-title">
+          <span class="eyebrow">Sample Document Preview</span>
+          <h2 id="offer-title" style="font-size: 1.35rem; margin-block-end: 0.35rem;">B.Tech Remote Internship Offer Letter Preview</h2>
+          <p class="field-hint" style="margin-block-end: 1.25rem;">
+            Preview how an Agile Tech Indian Offer Letter looks for college NOC submission (official signed PDFs are issued upon enrollment).
+          </p>
+
+          <div class="split-grid">
+            <form class="finder-form" id="offer-preview-form">
+              <div class="field">
+                <label for="ol-name">Student Full Name</label>
+                <input type="text" id="ol-name" value="Aarav Kumar Sharma">
+              </div>
+              <div class="field">
+                <label for="ol-college">College &amp; Branch</label>
+                <input type="text" id="ol-college" value="B.Tech Computer Science • 6th Semester">
+              </div>
+              <div class="field">
+                <label for="ol-track">Remote Internship Track</label>
+                <select id="ol-track">
+                  <option>Full-Stack Web Engineering (MERN + Next.js)</option>
+                  <option>AI, Machine Learning &amp; GenAI Applications</option>
+                  <option>Enterprise Java &amp; Spring Boot Backend</option>
+                  <option>DSA, C/C++/Java &amp; Placement Readiness</option>
+                  <option>Cloud Infrastructure, Linux &amp; Network Security</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ol-duration">Duration</label>
+                <select id="ol-duration">
+                  <option>4 Weeks</option>
+                  <option selected>6 Weeks</option>
+                  <option>8 Weeks</option>
+                  <option>12 Weeks</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" id="print-offer-btn">Print Sample Preview</button>
+            </form>
+
+            <div class="cert-mockup" id="offer-letter-card">
+              <div class="cert-mockup__head">
+                <div class="cert-mockup__brand">
+                  <img src="assets/images/tv-logo.jpg" alt="" width="32" height="32">
+                  <span>AGILE TECH INDIAN</span>
+                </div>
+                <span class="badge badge--amber">Sample Offer Letter</span>
+              </div>
+              <p class="field-hint" style="margin-block-end: 0.75rem;">
+                <strong>Ref:</strong> ATI/INTERN/2026/SAMPLE • <strong>HQ:</strong> 17, 7th Main Rd, Indiranagar, Bengaluru - 560038
+              </p>
+              <p style="font-size: var(--text-sm); margin-block-end: 0.65rem;">
+                Dear <strong id="ol-out-name">Aarav Kumar Sharma</strong> (<span id="ol-out-college">B.Tech Computer Science • 6th Semester</span>),
+              </p>
+              <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-block-end: 1rem;">
+                We are pleased to offer you a <strong id="ol-out-duration">6 Weeks</strong> <strong>Remote Technical Internship</strong> in <strong id="ol-out-track">Full-Stack Web Engineering (MERN + Next.js)</strong> at <strong>Agile Tech Indian</strong> (in association with Techno Vision). You will build production deliverables with weekly mentor reviews and receive a verifiable completion certificate upon evaluation.
+              </p>
+              <div class="cert-mockup__sigs">
+                <div>
+                  <span class="cert-sig__name">Jagdish Prasad</span>
+                  <span class="cert-sig__role">Owner &amp; Founder</span>
+                </div>
+                <div>
+                  <span class="cert-sig__name">Nikee Singh</span>
+                  <span class="cert-sig__role">Chief Executive Officer (CEO)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-block-start: 0; padding-block-start: 0;">
+        <span>© 2026 Agile Tech Indian &amp; Techno Vision • Bengaluru &amp; Jamshedpur</span>
+        <span><a href="index.html" style="color: #fff;">← Back to Main Website</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/portal.js"></script>
+</body>
+</html>
