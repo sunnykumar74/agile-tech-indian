@@ -167,9 +167,9 @@ function initCatalog() {
   if (appTrackSelect) {
     appTrackSelect.innerHTML = [
       ...INTERNSHIP_TRACKS.map((t) => `<option value="${t.title}">${t.title}</option>`),
-      '<option value="Foundation Remote Track (4 Weeks)">Foundation Remote Track (4 Weeks)</option>',
-      '<option value="Industrial B.Tech Remote Internship (6-8 Weeks)">Industrial B.Tech Remote Internship (6-8 Weeks)</option>',
-      '<option value="Placement Pro (12 Weeks)">Placement Pro (12 Weeks)</option>'
+      '<option value="1-Month Remote Internship (₹499)">1-Month Remote Internship (₹499)</option>',
+      '<option value="1-3 Months Industrial Remote Internship (₹499)">1-3 Months Industrial Remote Internship (₹499)</option>',
+      '<option value="3-Month Internship + Placement Prep (₹500)">3-Month Internship + Placement Prep (₹500)</option>'
     ].join('');
   }
 

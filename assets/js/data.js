@@ -164,7 +164,7 @@ export const SAMPLE_CERTIFICATES = {
     grade: 'A+ (Distinction • Capstone Verified)',
     project: 'Remote Campus Placement & Assessment Tracker',
     issuedOn: '15 July 2026',
-    signatory: 'Jagdish Prasad (Founder) & Nikee Singh (CEO)'
+    signatory: 'Nikee Singh (CEO, Agile Tech Indian)'
   },
   'ATI-2026-BTECH-2089': {
     id: 'ATI-2026-BTECH-2089',
@@ -175,7 +175,7 @@ export const SAMPLE_CERTIFICATES = {
     grade: 'A (Verified Project Submission)',
     project: 'Smart Resume & Skill Gap Analyzer using Python & FastAPI',
     issuedOn: '28 July 2026',
-    signatory: 'Jagdish Prasad (Founder) & Nikee Singh (CEO)'
+    signatory: 'Nikee Singh (CEO, Agile Tech Indian)'
   },
   'ATI-2026-BTECH-3115': {
     id: 'ATI-2026-BTECH-3115',
@@ -186,7 +186,7 @@ export const SAMPLE_CERTIFICATES = {
     grade: 'A+ (Distinction)',
     project: 'Hardened Multi-Tier Cloud App & Firewall Policy Audit',
     issuedOn: '30 June 2026',
-    signatory: 'Jagdish Prasad (Founder) & Nikee Singh (CEO)'
+    signatory: 'Nikee Singh (CEO, Agile Tech Indian)'
   }
 };
 

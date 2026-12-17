@@ -140,12 +140,14 @@ function initOfferPreview() {
   const colIn = document.getElementById('ol-college');
   const trackIn = document.getElementById('ol-track');
   const durIn = document.getElementById('ol-duration');
+  const feeIn = document.getElementById('ol-fee');
   const printBtn = document.getElementById('print-offer-btn');
 
   const nameOut = document.getElementById('ol-out-name');
   const colOut = document.getElementById('ol-out-college');
   const trackOut = document.getElementById('ol-out-track');
   const durOut = document.getElementById('ol-out-duration');
+  const feeOut = document.getElementById('ol-out-fee');
 
   if (!nameIn || !nameOut) return;
 
@@ -154,9 +156,10 @@ function initOfferPreview() {
     colOut.textContent = colIn.value.trim() || 'B.Tech Engineering';
     trackOut.textContent = trackIn.value;
     durOut.textContent = durIn.value;
+    if (feeOut && feeIn) feeOut.textContent = feeIn.value;
   };
 
-  [nameIn, colIn, trackIn, durIn].forEach((el) => el.addEventListener('input', sync));
+  [nameIn, colIn, trackIn, durIn, feeIn].filter(Boolean).forEach((el) => el.addEventListener('input', sync));
   printBtn?.addEventListener('click', () => window.print());
   sync();
 }
