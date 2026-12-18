@@ -45,6 +45,27 @@ export const INTERNSHIP_TRACKS = [
     ]
   },
   {
+    id: 'mobile-app-dev',
+    category: 'fullstack',
+    categoryLabel: 'Apps & Web Dev',
+    title: 'Mobile App Development (Android, iOS & Flutter)',
+    badge: 'Apps & Play Store',
+    badgeTone: 'indigo',
+    duration: '1–3 Months',
+    mode: '100% Remote • Live + Recorded',
+    eligibility: 'B.Tech CSE / IT / ECE (1st–4th Year)',
+    outcome: 'Live Android/iOS App Build + API Integration + Certificate',
+    summary:
+      'Build cross-platform Android & iOS mobile applications using Flutter / React Native, REST APIs, Firebase auth, and Play Store release workflows.',
+    stack: ['Flutter / Dart', 'React Native', 'Firebase', 'REST APIs', 'Play Store'],
+    syllabus: [
+      { week: 'Week 1', topic: 'Mobile UI Layouts, Navigation, Widgets & Responsive Screen Architecture' },
+      { week: 'Week 2', topic: 'State Management, Local Storage & Form Validation' },
+      { week: 'Week 3', topic: 'Firebase Auth, Push Notifications & Live REST API Integration' },
+      { week: 'Week 4–6', topic: 'Capstone Build: E-Commerce / Service Booking Mobile App + APK/Store Release' }
+    ]
+  },
+  {
     id: 'ai-ml-python',
     category: 'ai-data',
     categoryLabel: 'AI, ML & Data Science',
@@ -192,36 +213,52 @@ export const SAMPLE_CERTIFICATES = {
 
 export const SOFTWARE_SOLUTIONS = [
   {
-    badge: 'Custom Web & SaaS',
+    badge: 'Android & iOS Apps',
     badgeTone: 'indigo',
-    title: 'Websites, Portals & Full-Stack Apps',
+    title: 'Mobile App Development (Android & iOS)',
     description:
-      'High-speed, mobile-first business websites, student/client portals, and scalable cloud web apps built on React, Next.js, Node.js, Java, and Python.',
-    deliverables: ['Responsive UI/UX & SEO Optimization', 'REST / GraphQL API Integrations', 'Role-Based Admin Dashboards']
+      'Custom native and cross-platform mobile apps for startups, retail, delivery, booking, education, and enterprise field teams.',
+    deliverables: ['Flutter, React Native & Kotlin Apps', 'Payment Gateway, Maps & Push Alerts', 'Google Play & App Store Deployment']
   },
   {
-    badge: 'Business Automation',
+    badge: 'Websites & Portals',
     badgeTone: 'emerald',
-    title: 'CRM, Payroll & ERP Systems',
+    title: 'Business Websites, E-Commerce & Web Apps',
     description:
-      'Tailored enterprise workflows to digitize attendance, billing, inventory, HR payroll, and customer relationship pipelines for growing Indian businesses.',
-    deliverables: ['Custom CRM & Lead Pipelines', 'Automated Payroll & GST Billing', 'Multi-Branch ERP Reporting']
+      'Modern, mobile-first websites, custom web portals, online stores, and SEO-ready platforms built on React, Next.js, Node.js, Java, and Python.',
+    deliverables: ['Corporate, Portfolio & E-Commerce Sites', 'Admin Dashboards & Booking Portals', 'Core Web Vitals & Technical SEO']
   },
   {
-    badge: 'Cloud & AI',
+    badge: 'ERP, CRM & Payroll',
     badgeTone: 'indigo',
-    title: 'Cloud Migration, Data & AI Tools',
+    title: 'CRM, Payroll, School & Business ERP',
     description:
-      'Modernize legacy workflows with cloud deployment, NAS virtualization, automated backups, BI dashboards, and AI-powered analytics.',
-    deliverables: ['AWS / Linux Cloud Hosting & SSL', 'NAS Storage & Disaster Recovery', 'Power BI & Python AI Automation']
+      'All-type business management software tailored for schools, colleges, clinics, distributors, and multi-branch offices across India.',
+    deliverables: ['Lead CRM, Attendance & HR Payroll', 'School / Hospital / Retail ERP Modules', 'Role-Based Multi-Branch Reporting']
   },
   {
-    badge: 'Authorized Licensing',
+    badge: 'Billing & Desktop',
     badgeTone: 'amber',
-    title: 'Licensed Software & Security Suite',
+    title: 'Desktop, POS & GST Billing Software',
     description:
-      'Genuine commercial software procurement, deployment, and renewal support across offices, institutions, and distributed remote teams.',
-    deliverables: ['Microsoft, Adobe, Tally & Busy', 'Total & Endpoint Antivirus Security', 'Domain, Email & Workspace Setup']
+      'Fast offline-first and cloud-synced desktop billing, barcode inventory, and accounting software tailored for Indian retail and wholesale workflows.',
+    deliverables: ['GST Invoicing & POS Billing Systems', 'Barcode Inventory & Stock Alerts', 'Windows / Cross-Platform Desktop Apps']
+  },
+  {
+    badge: 'Cloud, APIs & AI',
+    badgeTone: 'emerald',
+    title: 'Cloud Migration, Custom APIs & AI Tools',
+    description:
+      'Connect apps, websites, and legacy tools with secure REST/GraphQL APIs, AI chatbots, BI analytics dashboards, and automated cloud backups.',
+    deliverables: ['AWS / Linux Cloud Hosting & SSL', 'AI Chatbots & Automated Reports', 'NAS Virtualization & Disaster Backup']
+  },
+  {
+    badge: 'All Licensed Software',
+    badgeTone: 'amber',
+    title: 'Commercial & Licensed Software Suite',
+    description:
+      'Genuine multi-brand software procurement, installation, licensing, and renewal support for offices, institutions, and remote teams.',
+    deliverables: ['Microsoft 365, Windows & Adobe', 'Tally Prime & Busy Accounting', 'Total & Endpoint Antivirus Security']
   }
 ];
 
