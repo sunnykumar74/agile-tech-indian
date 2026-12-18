@@ -684,10 +684,88 @@ function initFormsAndActions() {
   });
 }
 
+function initMacbookShowcase() {
+  const showcase = document.getElementById('macbook-showcase');
+  const tablist = document.getElementById('macbook-tablist');
+  const tabs = Array.from(tablist?.querySelectorAll('[role="tab"]') || []);
+  const urlLabel = document.getElementById('macbook-url-label');
+  if (!showcase || !tabs.length) return;
+
+  const sceneInfo = {
+    web: { panelId: 'mb-scene-web', url: 'agiletechindian.in/web-studio' },
+    app: { panelId: 'mb-scene-app', url: 'agiletechindian.in/mobile-apps' },
+    erp: { panelId: 'mb-scene-erp', url: 'agiletechindian.in/software-suite' }
+  };
+
+  let activeIdx = 0;
+  let timer = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const activate = (idx) => {
+    activeIdx = idx;
+    const target = tabs[idx];
+    const key = target.dataset.mbScene;
+
+    for (const tab of tabs) {
+      const selected = tab === target;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
+
+    for (const [k, info] of Object.entries(sceneInfo)) {
+      const panel = document.getElementById(info.panelId);
+      if (panel) panel.hidden = k !== key;
+    }
+    if (urlLabel && sceneInfo[key]) {
+      urlLabel.textContent = sceneInfo[key].url;
+    }
+  };
+
+  const stopAuto = () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
+
+  const startAuto = () => {
+    if (reducedMotion || timer) return;
+    timer = setInterval(() => {
+      activate((activeIdx + 1) % tabs.length);
+    }, 4200);
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.tabIndex = idx === 0 ? 0 : -1;
+    tab.addEventListener('click', () => {
+      stopAuto();
+      activate(idx);
+    });
+    tab.addEventListener('keydown', (e) => {
+      let next = -1;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      if (next !== -1) {
+        e.preventDefault();
+        stopAuto();
+        tabs[next].focus();
+        activate(next);
+      }
+    });
+  });
+
+  showcase.addEventListener('pointerenter', stopAuto);
+  showcase.addEventListener('pointerleave', startAuto);
+
+  activate(0);
+  startAuto();
+}
+
 // Initialize all modules
 initSiteNavigation();
 initDialogs();
 initHeroModes();
+initMacbookShowcase();
 initSoftwareAndSupport();
 initTrackFinder();
 initCatalog();
