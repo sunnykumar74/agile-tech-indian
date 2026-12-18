@@ -1,5 +1,7 @@
 import {
   INTERNSHIP_TRACKS,
+  SOFTWARE_SOLUTIONS,
+  TECH_SUPPORT_CATEGORIES,
   SAMPLE_CERTIFICATES,
   FAQS,
   OFFICE_GALLERY
@@ -431,10 +433,151 @@ function validateFormFields(form) {
   return valid;
 }
 
+function openSupportDialog(preselectedCategory = '') {
+  const dialog = document.getElementById('support-dialog');
+  const select = document.getElementById('sup-category');
+  const statusEl = document.getElementById('support-status');
+  if (!dialog) return;
+
+  if (preselectedCategory && select) {
+    for (const opt of select.options) {
+      if (opt.value.toLowerCase().includes(preselectedCategory.toLowerCase())) {
+        select.value = opt.value;
+        break;
+      }
+    }
+  }
+  if (statusEl) {
+    statusEl.className = '';
+    statusEl.textContent = '';
+  }
+  dialog.showModal();
+}
+
+function initHeroModes() {
+  const tablist = document.getElementById('hero-mode-tablist');
+  const tabs = Array.from(tablist?.querySelectorAll('[role="tab"]') || []);
+  const supportPanel = document.getElementById('hero-panel-support');
+  const internPanel = document.getElementById('hero-panel-intern');
+  const heroSupportForm = document.getElementById('hero-support-form');
+
+  const selectMode = (target) => {
+    const mode = target.dataset.heroMode;
+    for (const t of tabs) {
+      const selected = t === target;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    }
+    if (supportPanel) supportPanel.hidden = mode !== 'support';
+    if (internPanel) internPanel.hidden = mode !== 'intern';
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.tabIndex = idx === 0 ? 0 : -1;
+    tab.addEventListener('click', () => selectMode(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = tabs[(idx + 1) % tabs.length];
+        next.focus();
+        selectMode(next);
+      }
+    });
+  });
+
+  heroSupportForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateFormFields(heroSupportForm)) return;
+    const fd = new FormData(heroSupportForm);
+    const text = encodeURIComponent(
+      `Hello Agile Tech Indian Team,\nI need Software / Tech Support:\n• Service: ${fd.get('service')}\n• Name/Company: ${fd.get('name')}\n• Phone: ${fd.get('phone')}\n• City & Details: ${fd.get('details')}`
+    );
+    window.open(`https://wa.me/919304879698?text=${text}`, '_blank', 'noopener,noreferrer');
+  });
+}
+
+function initSoftwareAndSupport() {
+  const swGrid = document.getElementById('software-grid');
+  if (swGrid) {
+    swGrid.innerHTML = SOFTWARE_SOLUTIONS.map(
+      (sol) => `
+      <article class="solution-card">
+        <div>
+          <span class="badge badge--${sol.badgeTone}">${sol.badge}</span>
+        </div>
+        <h3 class="track-card__title">${sol.title}</h3>
+        <p class="track-card__desc">${sol.description}</p>
+        <div>
+          <ul class="solution-card__list">
+            ${sol.deliverables.map((d) => `<li>✓ ${d}</li>`).join('')}
+          </ul>
+          <button type="button" class="btn btn--secondary btn--sm" style="margin-block-start: 0.85rem; inline-size: 100%;" data-open-support="${sol.title}">
+            Get Quote for ${sol.badge}
+          </button>
+        </div>
+      </article>
+    `
+    ).join('');
+  }
+
+  const supGrid = document.getElementById('support-grid');
+  const supTablist = document.getElementById('support-tablist');
+  const supTabs = Array.from(supTablist?.querySelectorAll('[role="tab"]') || []);
+  if (!supGrid || !supTabs.length) return;
+
+  const renderSupport = (catKey, labelId) => {
+    const group = TECH_SUPPORT_CATEGORIES[catKey];
+    if (!group) return;
+    supGrid.setAttribute('aria-labelledby', labelId);
+    supGrid.innerHTML = group.items
+      .map(
+        (item) => `
+        <article class="support-card">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <ul class="track-card__tags" aria-label="Included capabilities">
+            ${item.tags.map((tag) => `<li class="tech-chip">${tag}</li>`).join('')}
+          </ul>
+        </article>
+      `
+      )
+      .join('');
+  };
+
+  const selectSupportTab = (target) => {
+    for (const t of supTabs) {
+      const selected = t === target;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    }
+    renderSupport(target.dataset.supportCat, target.id);
+  };
+
+  supTabs.forEach((tab, index) => {
+    tab.tabIndex = index === 0 ? 0 : -1;
+    tab.addEventListener('click', () => selectSupportTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (index + 1) % supTabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + supTabs.length) % supTabs.length;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        supTabs[nextIdx].focus();
+        selectSupportTab(supTabs[nextIdx]);
+      }
+    });
+  });
+
+  renderSupport('remote', 'stab-remote');
+}
+
 function initFormsAndActions() {
   // Global modal triggers
   for (const btn of document.querySelectorAll('[data-open-apply]')) {
     btn.addEventListener('click', () => openApplyDialog());
+  }
+  for (const btn of document.querySelectorAll('[data-open-support]')) {
+    btn.addEventListener('click', () => openSupportDialog(btn.dataset.openSupport || ''));
   }
   for (const btn of document.querySelectorAll('[data-apply-plan]')) {
     btn.addEventListener('click', () => openApplyDialog(btn.dataset.applyPlan));
@@ -442,6 +585,31 @@ function initFormsAndActions() {
   for (const btn of document.querySelectorAll('[data-open-bank]')) {
     btn.addEventListener('click', () => document.getElementById('bank-dialog')?.showModal());
   }
+
+  // Support Request Dialog Form
+  const supportForm = document.getElementById('support-form');
+  const supportStatus = document.getElementById('support-status');
+  const supportWhatsappBtn = document.getElementById('support-whatsapp-btn');
+
+  const buildSupportText = () => {
+    const fd = new FormData(supportForm);
+    return `Hello Agile Tech Indian Team,\nSoftware / Tech Support Request:\n• Name/Org: ${fd.get('name')}\n• Phone: ${fd.get('phone')}\n• Service: ${fd.get('category')}\n• City: ${fd.get('city')}\n• Details: ${fd.get('details')}`;
+  };
+
+  supportForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateFormFields(supportForm)) return;
+    const ticketId = `ATI-SUP-${Math.floor(100000 + Math.random() * 900000)}`;
+    if (supportStatus) {
+      supportStatus.className = 'status-banner status-banner--success';
+      supportStatus.innerHTML = `Support ticket logged (Ref: <strong>${ticketId}</strong>). Click <strong>"Send via WhatsApp"</strong> or call <a href="tel:+919304879698">+91 9304879698</a> for same-day priority.`;
+    }
+  });
+
+  supportWhatsappBtn?.addEventListener('click', () => {
+    if (!validateFormFields(supportForm)) return;
+    window.open(`https://wa.me/919304879698?text=${encodeURIComponent(buildSupportText())}`, '_blank', 'noopener,noreferrer');
+  });
 
   // Copy bank details
   const copyBankBtn = document.getElementById('copy-bank-btn');
@@ -519,6 +687,8 @@ function initFormsAndActions() {
 // Initialize all modules
 initSiteNavigation();
 initDialogs();
+initHeroModes();
+initSoftwareAndSupport();
 initTrackFinder();
 initCatalog();
 initCertificateVerifier();

@@ -190,30 +190,128 @@ export const SAMPLE_CERTIFICATES = {
   }
 };
 
+export const SOFTWARE_SOLUTIONS = [
+  {
+    badge: 'Custom Web & SaaS',
+    badgeTone: 'indigo',
+    title: 'Websites, Portals & Full-Stack Apps',
+    description:
+      'High-speed, mobile-first business websites, student/client portals, and scalable cloud web apps built on React, Next.js, Node.js, Java, and Python.',
+    deliverables: ['Responsive UI/UX & SEO Optimization', 'REST / GraphQL API Integrations', 'Role-Based Admin Dashboards']
+  },
+  {
+    badge: 'Business Automation',
+    badgeTone: 'emerald',
+    title: 'CRM, Payroll & ERP Systems',
+    description:
+      'Tailored enterprise workflows to digitize attendance, billing, inventory, HR payroll, and customer relationship pipelines for growing Indian businesses.',
+    deliverables: ['Custom CRM & Lead Pipelines', 'Automated Payroll & GST Billing', 'Multi-Branch ERP Reporting']
+  },
+  {
+    badge: 'Cloud & AI',
+    badgeTone: 'indigo',
+    title: 'Cloud Migration, Data & AI Tools',
+    description:
+      'Modernize legacy workflows with cloud deployment, NAS virtualization, automated backups, BI dashboards, and AI-powered analytics.',
+    deliverables: ['AWS / Linux Cloud Hosting & SSL', 'NAS Storage & Disaster Recovery', 'Power BI & Python AI Automation']
+  },
+  {
+    badge: 'Authorized Licensing',
+    badgeTone: 'amber',
+    title: 'Licensed Software & Security Suite',
+    description:
+      'Genuine commercial software procurement, deployment, and renewal support across offices, institutions, and distributed remote teams.',
+    deliverables: ['Microsoft, Adobe, Tally & Busy', 'Total & Endpoint Antivirus Security', 'Domain, Email & Workspace Setup']
+  }
+];
+
+export const TECH_SUPPORT_CATEGORIES = {
+  remote: {
+    label: 'Remote & Managed IT',
+    items: [
+      {
+        title: 'Pan-India Remote & Same-Day IT Support',
+        desc: 'Rapid troubleshooting for OS issues, software errors, email/domain configuration, and remote workforce enablement across India.',
+        tags: ['Remote Helpdesk', 'Same-Day Resolution', 'SLA Support']
+      },
+      {
+        title: 'Deployment & System Integration',
+        desc: 'End-to-end rollout of office workstations, printers, domain controllers, and business software with minimal downtime.',
+        tags: ['Workstation Rollout', 'OS & Driver Setup', 'Backup Engineer']
+      },
+      {
+        title: 'Managed IT & AMC Contracts',
+        desc: 'Proactive preventive maintenance, asset health checks, patch management, and dedicated backup engineer coverage.',
+        tags: ['Annual Maintenance', 'Preventive Audits', 'Priority Desk']
+      }
+    ]
+  },
+  network: {
+    label: 'Networking & Cybersecurity',
+    items: [
+      {
+        title: 'Structured Networking & Domains',
+        desc: 'Simple, reliable LAN/WAN routing, Wi-Fi coverage design, switching, and corporate domain management for offices and campuses.',
+        tags: ['LAN / Wi-Fi', 'Routers & Switches', 'Domain Management']
+      },
+      {
+        title: 'Firewalls & Endpoint Security',
+        desc: 'Perimeter firewall policies, malware defense, and endpoint security hardening to safeguard critical business & client data.',
+        tags: ['Firewall Rules', 'Endpoint Security', 'Zero-Trust Basics']
+      },
+      {
+        title: 'Datacenter, Virtualization & Backup',
+        desc: 'Server/rack consolidation, NAS storage configuration, virtualization, and automated disaster-recovery backup pipelines.',
+        tags: ['NAS Storage', 'Virtualization', 'Automated Backups']
+      }
+    ]
+  },
+  hardware: {
+    label: 'Hardware, Servers & Power',
+    items: [
+      {
+        title: 'Laptops, Desktops & Assembled PCs',
+        desc: 'Multi-brand procurement, custom workstation builds, thin clients, and component upgrades tailored to team budgets.',
+        tags: ['Laptops & Desktops', 'Custom PCs', 'Thin Clients']
+      },
+      {
+        title: 'Servers, Racks & Office Peripherals',
+        desc: 'Enterprise servers, rack mounting, printers, scanners, copiers, and multi-function office hardware support.',
+        tags: ['Servers & Racks', 'Printers & Scanners', 'Copiers & FAX']
+      },
+      {
+        title: 'Online / Offline UPS & Power Continuity',
+        desc: 'Uninterrupted power backup sizing and support to keep critical servers, networking gear, and workstations online.',
+        tags: ['Online UPS', 'Offline UPS', 'Power Resilience']
+      }
+    ]
+  }
+};
+
 export const FAQS = [
   {
-    q: 'Is this B.Tech internship 100% remote and compatible with college classes or semester exams?',
-    a: 'Yes. All Agile Tech Indian B.Tech internship tracks are 100% remote with flexible live weekend/evening mentor sessions plus 24/7 recorded walkthroughs. During university exams, you can pause live milestones and complete project sprints asynchronously.'
+    q: 'What software solutions and tech support services does Agile Tech Indian provide?',
+    a: 'Backed by Techno Vision (GST & MSME registered), we deliver custom Website Development, SEO, CRM, Payroll & ERP systems, Cloud & NAS backup solutions, licensed software (Microsoft, Adobe, Tally, Busy), and all-type Pan-India tech support including laptops/desktops, servers, networking, firewalls, endpoint security, UPS, and managed IT AMC.'
   },
   {
-    q: 'Which B.Tech branches and semesters can apply?',
-    a: 'Students from 1st Year to Final Year (2nd to 8th Semester) across CSE, IT, AI & DS, ECE, EEE, and Mechanical engineering can apply. Beginners start with guided fundamentals, while 3rd/4th year students focus on production capstones and placement prep.'
+    q: 'Do you also provide B.Tech remote internships and verified certificates?',
+    a: 'Yes! Alongside our software and IT support operations, we provide 1–3 Months Remote / Work From Home Internships for B.Tech students across India (starting at just ₹499 one-time registration) with official Offer Letters, LMS training, live project evaluation, and ID-verifiable Completion Certificates.'
   },
   {
-    q: 'Will I receive an Official Offer Letter and Verifiable Completion Certificate?',
-    a: 'Yes. Within 24–48 hours of enrollment confirmation, you receive an official Agile Tech Indian Remote Internship Offer Letter. After completing your capstone project and evaluation viva, you earn a unique-ID verifiable Completion Certificate and a performance-based Letter of Recommendation (LOR).'
+    q: 'How do the 2 phases and stipend eligibility work in the internship program?',
+    a: 'In Phase 1, you complete assigned LMS training modules and submit a dummy project for technical verification. Once our team approves your dummy project, Phase 2 assigns live client project work — performance-based stipend (up to ₹18,500/month) applies only after verified real client work completion (not during the training module), along with certificate eligibility.'
   },
   {
-    q: 'How is Agile Tech Indian connected to Techno Vision?',
-    a: 'Agile Tech Indian operates from our Indiranagar, Bengaluru innovation hub in strategic partnership with Techno Vision (an MSME- and GST-registered Pan-India IT infrastructure, networking, hardware, and software solutions company headquartered in Jamshedpur). This gives interns exposure to real enterprise IT standards.'
+    q: 'How can businesses or colleges request tech support, custom software, or a bulk internship MoU?',
+    a: 'Contact CEO Nikee Singh and our support desk directly at +91 9304879698 or technovisionjsr@gmail.com, or submit the Quick Request form on this page for same-day callback and quotation.'
   },
   {
-    q: 'How can colleges or student groups request a bulk batch or MoU?',
-    a: 'Training & Placement Officers (TPOs), HODs, or student coordinators can contact us directly at +91 9304879698 or technovisionjsr@gmail.com to schedule customized 4-week, 6-week, or 8-week college remote internship cohorts.'
+    q: 'How can recruiters or colleges verify an Agile Tech Indian certificate?',
+    a: 'Every certificate carries a unique verification ID (for example, ATI-2026-BTECH-1042). Enter the ID in the Certificate Verification section on this page to view the authenticated intern name, track, project, issue date, and signatory.'
   },
   {
-    q: 'What are the official payment / bank transfer details for program enrollment?',
-    a: 'All official fee transfers are processed transparently through our verified Union Bank of India corporate account (Account Name: TECHNOVISION, A/c No: 505901010001926, Branch & IFSC: SSI Jamshedpur, UBIN0550591). Click "Official Bank Details" on this page anytime to copy details.'
+    q: 'What are the official payment / bank transfer details?',
+    a: 'All official fee and enterprise IT transfers use our verified Union Bank of India corporate account (Account Name: TECHNOVISION, A/c No: 505901010001926, Branch & IFSC: SSI Jamshedpur, UBIN0550591).'
   }
 ];
 
